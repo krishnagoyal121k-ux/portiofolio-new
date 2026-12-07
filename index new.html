@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krishna Goyal – AI, data science and ML portfolio</title>
+<meta name="description" content="Krishna Goyal is learning AI, data science and machine learning in public, and building tools along the way.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f5f8;--surface:#ffffff;--ink:#101828;--muted:#566074;--line:#d9dee7;
+  --accent:#2a45e8;--accent-ink:#ffffff;--now:#e8590c;
+  --font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0c111d;--surface:#141b2b;--ink:#eef1f7;--muted:#9aa5ba;--line:#26304a;
+    --accent:#8ea2ff;--accent-ink:#0c111d;--now:#ff9a52;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0c111d;--surface:#141b2b;--ink:#eef1f7;--muted:#9aa5ba;--line:#26304a;
+  --accent:#8ea2ff;--accent-ink:#0c111d;--now:#ff9a52;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.1rem;text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-size:.98rem}
+nav a:hover{color:var(--ink)}
+#theme{font:inherit;font-size:.9rem;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+#theme:hover{border-color:var(--ink)}
+
+.hero{padding:72px 0 56px}
+h1{font-size:clamp(2.4rem,6.4vw,4.6rem);line-height:1.03;letter-spacing:-.035em;font-weight:700;margin:0 0 24px;max-width:15ch}
+.lead{font-size:1.2rem;color:var(--muted);max-width:56ch;margin:0 0 32px}
+.lead strong{color:var(--ink);font-weight:600}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px;border:1px solid var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost:hover{background:var(--surface)}
+
+.curve{margin-top:56px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 20px 12px}
+.curve svg{display:block;width:100%;height:auto}
+.curve .noise{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linejoin:round}
+.curve .trend{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s .3s ease-out forwards}
+.curve .dot{fill:var(--now);opacity:0;animation:pop .4s 2.5s forwards}
+.curve text{fill:var(--muted);font-family:var(--font);font-size:13px}
+.curve .now{fill:var(--now);font-weight:700}
+.curve figcaption{margin:8px 4px 4px;font-size:.92rem;color:var(--muted)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .curve .trend{animation:none;stroke-dashoffset:0}
+  .curve .dot{animation:none;opacity:1}
+  html{scroll-behavior:auto}
+}
+
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 28px;font-weight:700}
+.about{display:grid;grid-template-columns:1fr;gap:20px;max-width:68ch}
+.about p{margin:0}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px}
+.skills h3{font-size:1.1rem;margin:0 0 12px;font-weight:700}
+.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-size:.96rem}
+
+.projects{list-style:none;margin:0;padding:0}
+.projects li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:8px 32px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
+.projects li:first-child{border-top:0;padding-top:0}
+.projects h3{margin:0;font-size:1.35rem;letter-spacing:-.015em;font-weight:700}
+.projects p{margin:0;color:var(--muted)}
+.projects .stack{display:block;margin-top:6px;font-size:.92rem;color:var(--ink)}
+.status{font-size:.88rem;border:1px solid var(--line);border-radius:999px;padding:3px 12px;white-space:nowrap}
+.status.live{border-color:var(--accent);color:var(--accent)}
+
+.path{list-style:none;margin:0;padding:0 0 0 28px;border-left:2px solid var(--line)}
+.path li{position:relative;padding:0 0 28px}
+.path li:last-child{padding-bottom:0}
+.path li::before{content:"";position:absolute;left:-37px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.path li.now::before{background:var(--now);border-color:var(--now)}
+.path h3{margin:0 0 2px;font-size:1.15rem;font-weight:700}
+.path p{margin:0;color:var(--muted);max-width:56ch}
+
+.contact p{max-width:52ch;color:var(--muted);margin:0 0 24px}
+.mail{font-size:clamp(1.4rem,4vw,2.2rem);font-weight:700;letter-spacing:-.02em;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--accent)}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px}
+.links a{color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.cform{max-width:700px;margin:0 0 8px}
+.cform .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 20px;margin-bottom:22px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:600;font-size:.95rem}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+.field textarea{resize:vertical;min-height:120px}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--muted)}
+button.btn{font:inherit;font-weight:600;cursor:pointer}
+.form-note{margin-top:18px;color:var(--muted);max-width:56ch}
+.form-note.error{color:var(--ink);font-weight:600;border-left:3px solid var(--now);padding-left:12px}
+.send-opts{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.form-detail{margin-top:12px;font-size:.85rem;color:var(--muted);word-break:break-word}
+.or{color:var(--muted);margin:40px 0 6px}
+.chat-fab{position:fixed;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:30;display:flex;align-items:center;gap:8px;font:inherit;font-weight:600;color:var(--accent-ink);background:var(--accent);border:0;border-radius:999px;padding:13px 20px;cursor:pointer;box-shadow:0 8px 24px rgba(16,24,40,.25)}
+.chat-fab:hover{filter:brightness(1.08)}
+.chat-fab svg{width:20px;height:20px;flex:none}
+.chat-panel{position:fixed;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:31;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100vh - 140px));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 48px rgba(16,24,40,.28);overflow:hidden}
+.chat-panel[hidden],.chips[hidden]{display:none}
+.chat-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.chat-head span{display:block;font-size:.82rem;color:var(--muted)}
+.chat-x{font:inherit;font-size:1.5rem;line-height:1;background:transparent;border:0;color:var(--muted);cursor:pointer;padding:4px 10px;border-radius:8px}
+.chat-x:hover{color:var(--ink)}
+.chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 14px;border-radius:14px;font-size:.97rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.msg.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.chips button{font:inherit;font-size:.88rem;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chips button:hover{border-color:var(--ink)}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chat-form button{font:inherit;font-weight:600;color:var(--accent-ink);background:var(--accent);border:0;border-radius:10px;padding:0 16px;cursor:pointer}
+@media (max-width:480px){.chat-panel{left:16px;right:16px;width:auto}.chat-fab{right:16px}}
+footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-size:.92rem}
+
+@media (max-width:720px){
+  .hero{padding-top:48px}
+  .projects li{grid-template-columns:1fr}
+  .projects .status{justify-self:start}
+  nav{gap:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Krishna Goyal</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#path">Roadmap</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Learning AI in public, one working project at a time.</h1>
+      <p class="lead">I’m <strong>Krishna Goyal</strong>. I’m teaching myself AI, data science and machine learning, building real tools with what I learn, and explaining it in simple words at <strong>AI Learners India</strong>.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href="#contact">Say hello</a>
+      </div>
+
+      <figure class="curve">
+        <svg viewBox="0 0 640 230" role="img" aria-label="A training loss curve: noisy at the start and steadily improving over time">
+          <line x1="10" y1="210" x2="630" y2="210" stroke="var(--line)" stroke-width="2"/>
+          <polyline class="noise" points="10,30 40,86 70,52 100,114 130,88 160,134 190,112 220,152 250,136 280,166 310,150 340,178 370,168 400,188 430,180 460,196 490,190 520,200 550,197 580,204 620,201"/>
+          <path class="trend" d="M10 40 C120 62 200 150 330 176 S520 200 620 202"/>
+          <circle class="dot" cx="620" cy="202" r="7"/>
+          <text x="14" y="22">Confused</text>
+          <text x="10" y="226">Day 1</text>
+          <text class="now" x="592" y="184">Today</text>
+        </svg>
+        <figcaption>Every project is another training step. The curve is noisy, and it keeps going down.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About me</h2>
+      <div class="about">
+        <p>My goal is to master AI, data science and machine learning. I started as a complete beginner, so I learn by building: a voice assistant, a chat app, email and customer-reply automations.</p>
+        <p>I also study architecture, which taught me to care about how things look and feel as much as how they work. That shows up in every interface I make.</p>
+        <p>Through AI Learners India, I share what I learn in the simplest way I can, so the next beginner doesn’t have to start from zero.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>What I work with</h2>
+      <div class="skills">
+        <div>
+          <h3>Learning now</h3>
+          <ul><li>Python</li><li>Data analysis</li><li>Machine learning basics</li><li>Statistics</li></ul>
+        </div>
+        <div>
+          <h3>Building with</h3>
+          <ul><li>n8n workflows</li><li>OpenAI API</li><li>Webhooks</li><li>HTML, CSS, JavaScript</li><li>Airtable</li></ul>
+        </div>
+        <div>
+          <h3>Beyond code</h3>
+          <ul><li>Architecture and design</li><li>Teaching AI simply</li><li>Video and short-form content</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <ul class="projects">
+        <li>
+          <div><h3>Jarvis voice assistant</h3></div>
+          <p>A Python assistant that listens to my voice, answers out loud, reads the news and asks OpenAI for everything else.<span class="stack">Python, speech_recognition, pyttsx3, OpenAI</span></p>
+          <span class="status live">Built</span>
+        </li>
+        <li>
+          <div><h3>Genius chat app</h3></div>
+          <p>A minimal, dark ChatGPT-style chat page that sends each message to an n8n cloud workflow and shows the reply.<span class="stack">HTML, CSS, JavaScript, n8n webhook</span></p>
+          <span class="status live">Built</span>
+        </li>
+        <li>
+          <div><h3>Email reply agent</h3></div>
+          <p>An n8n agent that drafts replies for AI Learners India in a consistent voice, focused on teaching and community.<span class="stack">n8n, AI model, Gmail</span></p>
+          <span class="status live">Built</span>
+        </li>
+        <li>
+          <div><h3>AI customer reply system</h3></div>
+          <p>A support bot that answers common customer questions for small businesses, so owners can spend time on the work itself.<span class="stack">n8n, WhatsApp, AI model</span></p>
+          <span class="status">In progress</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap">
+      <h2>My learning roadmap</h2>
+      <ol class="path">
+        <li class="now"><h3>Python foundations</h3><p>Variables, functions, files and small scripts. This is where I am now.</p></li>
+        <li><h3>Data analysis</h3><p>Pandas, NumPy and charts, using real datasets I care about.</p></li>
+        <li><h3>Machine learning</h3><p>Regression, classification and how to tell whether a model is actually good.</p></li>
+        <li><h3>Deep learning and LLMs</h3><p>Neural networks, fine-tuning and building reliable AI apps.</p></li>
+        <li><h3>Ship and teach</h3><p>Publish every project and turn each lesson into something a beginner can follow.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let’s talk</h2>
+      <p>If you want to learn AI together, work on a project or just compare notes, send me a message.</p>
+      <form id="cf" class="cform" novalidate>
+        <div class="grid">
+          <div class="field"><label for="f-name">Full name</label><input id="f-name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="f-age">Age</label><input id="f-age" type="number" min="5" max="100" inputmode="numeric"></div>
+          <div class="field"><label for="f-mail">Your email</label><input id="f-mail" type="email" autocomplete="email" placeholder="you@gmail.com" required></div>
+          <div class="field"><label for="f-city">City</label><input id="f-city" type="text" autocomplete="address-level2"></div>
+          <div class="field full"><label for="f-topic">What would you like to talk about?</label>
+            <select id="f-topic">
+              <option>Learning AI together</option>
+              <option>Working on a project</option>
+              <option>Work or freelance opportunity</option>
+              <option>Just saying hello</option>
+            </select>
+          </div>
+          <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" rows="5" required></textarea></div>
+        </div>
+        <button class="btn primary" type="submit">Send message</button>
+        <div id="f-out" class="form-note" role="status" aria-live="polite"></div>
+      </form>
+      <!-- Replace the social links below with your own -->
+      <div class="or">Or email me directly</div>
+      <a class="mail" href="mailto:gnill8236@gmail.com">gnill8236@gmail.com</a>
+      <div class="links">
+        <a href="https://github.com/your-username">GitHub</a>
+        <a href="https://www.linkedin.com/in/your-username">LinkedIn</a>
+        <a href="https://www.instagram.com/your-username">Instagram</a>
+        <a href="https://www.youtube.com/@your-channel">YouTube</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button id="chat-open" class="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+  <span>Ask a question</span>
+</button>
+<div id="chat-panel" class="chat-panel" role="dialog" aria-label="Ask a question" hidden>
+  <div class="chat-head">
+    <div><strong>Ask a question</strong><span>Small questions, quick answers</span></div>
+    <button id="chat-close" class="chat-x" type="button" aria-label="Close chat">&times;</button>
+  </div>
+  <div id="chat-log" class="chat-log" aria-live="polite"></div>
+  <div id="chat-chips" class="chips"></div>
+  <form id="chat-form" class="chat-form" autocomplete="off">
+    <input id="chat-input" type="text" placeholder="Type your question…" aria-label="Your question" maxlength="300">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<footer>
+  <div class="wrap">© 2026 Krishna Goyal · AI Learners India</div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  try{var saved=localStorage.getItem("theme");if(saved==="light"||saved==="dark"){root.setAttribute("data-theme",saved);}}catch(e){}
+  document.getElementById("theme").addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    var next=cur==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem("theme",next);}catch(e){}
+  });
+})();
+</script>
+<script>
+(function(){
+  var OWNER="gnill8236@gmail.com";
+  var g=function(id){return document.getElementById(id);};
+  var mail=document.querySelector(".mail");
+  if(mail){mail.href="mailto:"+OWNER;mail.textContent=OWNER;}
+  var f=g("cf"),out=g("f-out");
+  if(!f)return;
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    out.className="form-note";
+    out.textContent="";
+    var bad=null;
+    ["f-name","f-mail","f-msg"].forEach(function(id){if(!bad&&!g(id).checkValidity())bad=g(id);});
+    if(bad){
+      out.className="form-note error";
+      out.textContent="Please add your name, a valid email address and a message.";
+      bad.focus();
+      return;
+    }
+    var name=g("f-name").value.trim(),age=g("f-age").value.trim(),email=g("f-mail").value.trim(),city=g("f-city").value.trim(),topic=g("f-topic").value,msg=g("f-msg").value.trim();
+    var subject="Portfolio message from "+name;
+    var body=["Name: "+name,"Age: "+(age||"not shared"),"Email: "+email,"City: "+(city||"not shared"),"Topic: "+topic,"","Message:",msg].join("\n");
+    var gmail="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(OWNER)+"&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+    var mailto="mailto:"+OWNER+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+    var btn=f.querySelector("button[type=submit]");
+    function fallback(text,detail){
+      out.className="form-note";
+      out.textContent="";
+      var note=document.createElement("div");
+      note.textContent=text;
+      var opts=document.createElement("div");
+      opts.className="send-opts";
+      var a1=document.createElement("a");
+      a1.className="btn primary";a1.href=gmail;a1.target="_blank";a1.rel="noopener";a1.textContent="Open in Gmail";
+      var a2=document.createElement("a");
+      a2.className="btn ghost";a2.href=mailto;a2.textContent="Use my email app";
+      opts.appendChild(a1);opts.appendChild(a2);
+      out.appendChild(note);out.appendChild(opts);
+      if(detail){var dt=document.createElement("div");dt.className="form-detail";dt.textContent=detail;out.appendChild(dt);}
+    }
+    var failText="I couldn\u2019t send that automatically. Please use one of these options, then press Send in your email.";
+    btn.disabled=true;btn.textContent="Sending\u2026";
+    out.textContent="Sending your message\u2026";
+    fetch("https://formsubmit.co/ajax/"+OWNER,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({name:name,age:age||"not shared",email:email,city:city||"not shared",topic:topic,message:msg,_subject:subject,_template:"table",_captcha:"false"})
+    }).then(function(r){
+      return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok,status:r.status,d:d};});
+    }).then(function(x){
+      btn.disabled=false;btn.textContent="Send message";
+      if(x.ok&&(x.d.success===true||x.d.success==="true")){
+        out.className="form-note";
+        out.textContent="Thank you, "+name+"! Your message was sent. I\u2019ll reply to "+email+" soon.";
+        f.reset();
+      }else if(/activat/i.test(String((x.d&&x.d.message)||""))){
+        console.warn("FormSubmit needs activation",x);
+        fallback("This form is almost ready. For now, please use one of these options, then press Send in your email.","Server reply: "+x.status+" - "+String((x.d&&x.d.message)||"no message"));
+      }else{
+        console.error("Form send failed",x);
+        fallback(failText,"Server reply: "+x.status+" - "+String((x.d&&x.d.message)||"no message"));
+      }
+    }).catch(function(err){
+      console.error("Form send error",err);
+      btn.disabled=false;btn.textContent="Send message";
+      fallback(failText,"Network error: "+(err&&err.message?err.message:"unknown"));
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var CHAT_WEBHOOK=""; // paste your n8n production webhook URL here to get real AI answers
+  var EMAIL="gnill8236@gmail.com";
+  var g=function(id){return document.getElementById(id);};
+  var openBtn=g("chat-open"),panel=g("chat-panel"),log=g("chat-log"),chips=g("chat-chips"),form=g("chat-form"),input=g("chat-input");
+  if(!openBtn||!panel)return;
+  var FAQ=[
+    {k:["hi ","hello","hey ","namaste"],a:"Hi! Ask me a small question about Krishna\u2019s projects, skills, learning roadmap or how to contact him."},
+    {k:["who","yourself","krishna","introduce"],a:"Krishna Goyal is learning AI, data science and machine learning in public. He builds real tools along the way and shares what he learns through AI Learners India. He also studies architecture."},
+    {k:["learners","india","teach","community","simplest"],a:"AI Learners India is Krishna\u2019s project to teach AI in the simplest way, so the next beginner doesn\u2019t have to start from zero."},
+    {k:["project","built","build","made","work","portfolio"],a:"Krishna has built a Jarvis voice assistant, a Genius chat app and an email reply agent, and he\u2019s working on an AI customer reply system for small businesses. Ask me about any of them."},
+    {k:["jarvis","voice","speech"],a:"Jarvis is a Python voice assistant. It listens to his voice, answers out loud, reads the news and asks OpenAI for everything else. It uses speech_recognition, pyttsx3 and OpenAI."},
+    {k:["genius","chat app","webhook","dark"],a:"The Genius chat app is a minimal, dark ChatGPT-style page. It sends each message to an n8n cloud workflow and shows the reply."},
+    {k:["agent","email","reply","gmail","draft"],a:"The email reply agent is an n8n workflow that drafts replies for AI Learners India in a consistent voice, focused on teaching and community."},
+    {k:["customer","support","whatsapp","business","bot"],a:"The AI customer reply system is a support bot that answers common customer questions for small businesses. It uses n8n, WhatsApp and an AI model, and it\u2019s still in progress."},
+    {k:["skill","tool","stack","tech","python","n8n","openai","language","airtable"],a:"Right now Krishna is learning Python, data analysis, machine learning basics and statistics. He builds with n8n workflows, the OpenAI API, webhooks, HTML, CSS, JavaScript and Airtable."},
+    {k:["learn","roadmap","goal","master","data","machine","deep","llm","plan","next"],a:"His roadmap: Python foundations (where he is now), then data analysis, machine learning, deep learning and LLMs, and finally shipping projects and teaching what he learns."},
+    {k:["architecture","architect","college","student"],a:"Krishna also studies architecture, which is why he cares about how things look and feel as much as how they work."},
+    {k:["contact","reach","hire","message","mail","talk","connect","collab","form"],a:"You can use the contact form at the bottom of this page, or email "+EMAIL+"."}
+  ];
+  var FALLBACK="I can answer small questions about Krishna\u2019s projects, skills, learning roadmap and how to contact him. For anything else, please use the contact form below.";
+  var hist=[],started=false,busy=false;
+
+  function add(text,who){
+    var d=document.createElement("div");
+    d.className="msg "+who;d.textContent=text;
+    log.appendChild(d);log.scrollTop=log.scrollHeight;
+    return d;
+  }
+  function local(q){
+    var t=" "+q.toLowerCase().replace(/[^a-z0-9 ]/g," ")+" ";
+    var best=null,score=0;
+    FAQ.forEach(function(item){
+      var s=0;
+      item.k.forEach(function(w){if(t.indexOf(" "+w)>-1)s++;});
+      if(s>score){score=s;best=item;}
+    });
+    return best?best.a:FALLBACK;
+  }
+  function ask(q){
+    if(!CHAT_WEBHOOK){
+      return new Promise(function(res){setTimeout(function(){res(local(q));},350);});
+    }
+    return fetch(CHAT_WEBHOOK,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:q,chatInput:q,history:hist.slice(-6)})
+    }).then(function(r){
+      if(!r.ok)throw new Error("status "+r.status);
+      return r.json();
+    }).then(function(d){
+      if(Array.isArray(d))d=d[0];
+      var t=d&&(d.reply||d.output||d.text||d.answer||d.message);
+      return t?String(t):local(q);
+    }).catch(function(err){
+      console.warn("Chat webhook failed, using built-in answers",err);
+      return local(q);
+    });
+  }
+  function send(text){
+    var q=String(text||"").trim();
+    if(!q||busy)return;
+    busy=true;chips.hidden=true;
+    add(q,"me");hist.push({role:"user",content:q});
+    var wait=add("Thinking\u2026","bot");
+    ask(q).then(function(a){
+      wait.textContent=a;hist.push({role:"assistant",content:a});
+      busy=false;log.scrollTop=log.scrollHeight;
+    });
+  }
+  function show(){
+    panel.hidden=false;openBtn.setAttribute("aria-expanded","true");
+    if(!started){
+      started=true;
+      add("Hi! I\u2019m Krishna\u2019s assistant. Ask me a small question about his projects, skills or learning journey.","bot");
+      ["What has he built?","What is he learning?","How can I contact him?"].forEach(function(t){
+        var b=document.createElement("button");
+        b.type="button";b.textContent=t;
+        b.addEventListener("click",function(){send(t);});
+        chips.appendChild(b);
+      });
+    }
+    input.focus();
+  }
+  function hide(){
+    panel.hidden=true;openBtn.setAttribute("aria-expanded","false");openBtn.focus();
+  }
+  openBtn.addEventListener("click",function(){if(panel.hidden){show();}else{hide();}});
+  g("chat-close").addEventListener("click",hide);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden)hide();});
+  form.addEventListener("submit",function(e){e.preventDefault();var v=input.value;input.value="";send(v);});
+})();
+</script>
+</body>
+</html>
